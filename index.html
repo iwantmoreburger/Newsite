@@ -3,206 +3,120 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI for Climate Diplomacy</title>
+  <title>AI-Green Network</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Noto+Sans+KR:wght@400;700&display=swap');
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Noto Sans KR', sans-serif;
-    }
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
 
-    body {
-      background-color: #04070d;
-      color: white;
-      overflow-x: hidden;
-      scroll-behavior: smooth;
-    }
+    * { margin:0; padding:0; box-sizing:border-box; font-family: 'Poppins', sans-serif; }
 
-    /* 메인 배너 */
+    body { background-color:#f4f7f6; color:#333; scroll-behavior:smooth; }
+    a { text-decoration:none; color:inherit; }
+
     header {
-      height: 100vh;
-      background: radial-gradient(circle at center, rgba(0, 224, 184, 0.3), rgba(0, 10, 20, 1)),
-                  url('https://upload.wikimedia.org/wikipedia/commons/9/97/The_Earth_seen_from_Apollo_17.jpg') center/cover no-repeat;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      animation: fadeIn 2s ease;
+      height:100vh;
+      background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://upload.wikimedia.org/wikipedia/commons/9/97/The_Earth_seen_from_Apollo_17.jpg') center/cover no-repeat;
+      display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; color:white;
     }
+    header h1 { font-size:3em; margin-bottom:20px; color:#00a86b; }
+    header p { font-size:1.2em; max-width:700px; line-height:1.6; }
 
-    header h1 {
-      font-size: 3.5em;
-      font-weight: 700;
-      color: #00e0b8;
-      text-shadow: 0 0 25px #00e0b8;
-    }
+    section { padding:80px 10%; }
+    h2 { font-size:2em; margin-bottom:25px; color:#0077b6; }
+    p { font-size:1.1em; line-height:1.8; margin-bottom:15px; }
 
-    header p {
-      font-size: 1.3em;
-      max-width: 700px;
-      margin-top: 25px;
-      line-height: 1.6;
-      opacity: 0.9;
+    .steps { display:flex; flex-wrap:wrap; gap:30px; margin-top:40px; }
+    .step {
+      flex:1 1 250px;
+      background:#e0f7f1;
+      border-radius:10px;
+      padding:25px;
+      box-shadow:0 5px 15px rgba(0,0,0,0.1);
+      transition:transform 0.3s ease;
     }
+    .step:hover { transform:translateY(-10px); }
+    .step h3 { margin-bottom:15px; color:#0077b6; }
 
-    section {
-      padding: 100px 10%;
-      animation: fadeUp 1.2s ease forwards;
-    }
+    .chart { display:flex; align-items:flex-end; justify-content:space-around; height:250px; margin-top:40px; background:#fff; border-radius:10px; padding:20px; box-shadow:0 5px 15px rgba(0,0,0,0.05); }
+    .bar { width:50px; background:linear-gradient(180deg,#00a86b,#0077b6); border-radius:6px; position:relative; cursor:pointer; transition: all 0.3s ease; }
+    .bar span { position:absolute; bottom:-25px; width:100%; text-align:center; font-size:0.9em; color:#333; }
+    .bar:hover { transform:scaleY(1.15); filter:brightness(1.3); }
 
-    h2 {
-      font-size: 2.4em;
-      color: #00e0b8;
-      margin-bottom: 25px;
-      text-shadow: 0 0 15px rgba(0,224,184,0.3);
-    }
+    footer { background:#0077b6; color:white; text-align:center; padding:40px 10%; margin-top:50px; font-size:0.95em; }
 
-    p {
-      font-size: 1.15em;
-      line-height: 1.9;
-      color: #d9e2e1;
-      margin-bottom: 20px;
-    }
-
-    /* 그래프 섹션 */
-    .chart {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-around;
-      height: 280px;
-      background: rgba(255, 255, 255, 0.05);
-      border-radius: 15px;
-      padding: 25px;
-      margin-top: 50px;
-      box-shadow: 0 0 25px rgba(0, 224, 184, 0.15);
-    }
-
-    .bar {
-      width: 60px;
-      background: linear-gradient(180deg, #00e0b8, #0077ff);
-      border-radius: 8px;
-      transition: all 0.4s ease;
-      position: relative;
-      cursor: pointer;
-    }
-
-    .bar span {
-      position: absolute;
-      bottom: -30px;
-      width: 100%;
-      text-align: center;
-      font-size: 0.9em;
-      color: #b5cfd0;
-    }
-
-    .bar:hover {
-      transform: scaleY(1.15);
-      filter: brightness(1.4);
-    }
-
-    /* 스크롤 효과 */
-    .fade {
-      opacity: 0;
-      transform: translateY(30px);
-      transition: all 1s ease;
-    }
-    .fade.active {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    footer {
-      background: #06101d;
-      text-align: center;
-      padding: 40px 10%;
-      font-size: 0.95em;
-      color: #aaa;
-      letter-spacing: 0.5px;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(50px); }
-      to { opacity: 1; transform: translateY(0); }
+    @media(max-width:768px){
+      .steps { flex-direction:column; }
+      .chart { flex-direction:column; height:auto; padding:30px 0; }
+      .bar { margin-bottom:20px; }
     }
   </style>
 </head>
 
 <body>
+  <!-- Hero -->
   <header>
-    <h1>AI for Climate Diplomacy</h1>
-    <p>데이터로 연결되는 지속 가능한 외교.<br>
-    인공지능이 만드는 국제 협력의 새로운 패러다임,<br><strong>AI-Green Network</strong>.</p>
+    <h1>AI-Green Network</h1>
+    <p>데이터로 연결되는 글로벌 친환경 비즈니스 플랫폼.<br>
+    AI가 기업과 국가를 매칭하여 지속가능한 성장과 탄소 감축을 동시에 실현합니다.</p>
   </header>
 
-  <section class="fade" id="problem">
-    <h2>기후 불평등과 국제 협력의 필요성</h2>
-    <p>지구 온난화는 인류 전체의 문제이지만, 그 영향은 모든 나라에 공평하게 미치지 않는다.
-       선진국은 기술력과 재정으로 대응할 수 있는 반면, 개발도상국은 그 부담을 고스란히 떠안는다.
-       이러한 구조적 불평등은 단순한 환경 문제가 아니라, **국제 정의와 외교의 문제**이기도 하다.</p>
-    <p>이제 필요한 것은 ‘누가 더 많이 돕느냐’가 아니라,
-       **AI를 통한 데이터 기반 협력 체계**를 구축하여 지속 가능한 국제 거버넌스를 실현하는 것이다.</p>
+  <!-- Problem Section -->
+  <section>
+    <h2>기후 불평등과 비즈니스 기회</h2>
+    <p>기후 위기의 피해는 모든 나라에 영향을 미치지만, 개발도상국은 자본과 기술 부족으로 대응이 어렵습니다.</p>
+    <p>친환경 기술을 가진 기업과 탄소 감축이 필요한 기업을 연결하면, 기후 위기를 해결하면서 **새로운 비즈니스 기회를 창출**할 수 있습니다.</p>
   </section>
 
-  <section class="fade" id="idea">
-    <h2>AI-Green Network: 데이터로 연결된 외교</h2>
-    <p><strong>AI-Green Network</strong>는 각국의 탄소 배출량, 산업 구조, 재생에너지 투자율을 종합 분석하여
-       협력 잠재력이 높은 국가들을 자동으로 매칭하는 시스템이다.</p>
-
-    <p>예를 들어, 탄소 배출이 높은 국가와 친환경 기술력이 높은 국가를 연결해
-       기술 이전, 공동 감축 프로젝트, 정책 자문 등 맞춤형 협력을 제안한다.</p>
-
-    <p>정치외교학의 핵심 개념인 <strong>거버넌스(governance)</strong>를 기반으로,
-       AI는 협상의 중재자이자 객관적 정보 제공자로 작동한다.
-       이를 통해 외교는 감정이 아닌 데이터에 근거한 합리적 협력의 장으로 발전할 수 있다.</p>
-
-    <p><em>“AI는 이제 데이터 분석을 넘어, 국제 협상의 새로운 언어가 되고 있다.”</em></p>
-  </section>
-
-  <section class="fade" id="chart">
-    <h2>AI가 제안하는 협력 시뮬레이션</h2>
-    <p>아래는 AI가 분석한 국가별 감축률 예시 시각화이다.
-       마우스를 올리면 각국의 감축 의지가 ‘움직이는 협력 관계’처럼 표현된다.</p>
-
-    <div class="chart">
-      <div class="bar" style="height: 160px;"><span>한국</span></div>
-      <div class="bar" style="height: 230px;"><span>스위스</span></div>
-      <div class="bar" style="height: 140px;"><span>인도</span></div>
-      <div class="bar" style="height: 200px;"><span>독일</span></div>
-      <div class="bar" style="height: 120px;"><span>브라질</span></div>
+  <!-- Solution Section -->
+  <section>
+    <h2>AI-Green Network 작동 원리</h2>
+    <div class="steps">
+      <div class="step">
+        <h3>1️⃣ 데이터 분석</h3>
+        <p>각국과 기업의 탄소 배출량, 재생에너지 투자, 기술력 데이터를 AI가 분석합니다.</p>
+      </div>
+      <div class="step">
+        <h3>2️⃣ 기업·국가 매칭</h3>
+        <p>AI가 탄소 감축 필요 기업과 친환경 기술 보유 기업을 연결하여 공동 프로젝트를 제안합니다.</p>
+      </div>
+      <div class="step">
+        <h3>3️⃣ 지속가능한 공동 성장</h3>
+        <p>협력 프로젝트를 통해 탄소 감축을 달성하고, 동시에 새로운 시장과 비즈니스 기회를 창출합니다.</p>
+      </div>
     </div>
   </section>
 
-  <section class="fade" id="conclusion">
-    <h2>AI가 여는 새로운 외교의 미래</h2>
-    <p>기후 변화 대응은 기술의 문제를 넘어 **협력의 문제**이다.
-       AI-Green Network는 국가 간 신뢰와 투명성을 높이며, 인류 공동의 목표인 탄소 중립을 향한 여정을 지원한다.</p>
-    <p>AI는 이제 단순한 도구가 아니라, **지속 가능한 국제 관계를 설계하는 외교적 파트너**로 자리 잡고 있다.</p>
+  <!-- Interactive Chart Section -->
+  <section>
+    <h2>국가별 감축률 시뮬레이션</h2>
+    <p>마우스를 올리면 각국의 협력 효과를 시각적으로 확인할 수 있습니다.</p>
+    <div class="chart">
+      <div class="bar" style="height:160px;"><span>한국</span></div>
+      <div class="bar" style="height:200px;"><span>독일</span></div>
+      <div class="bar" style="height:140px;"><span>인도</span></div>
+      <div class="bar" style="height:180px;"><span>미국</span></div>
+      <div class="bar" style="height:120px;"><span>브라질</span></div>
+    </div>
+  </section>
+
+  <!-- Business Impact Section -->
+  <section>
+    <h2>AI로 실현하는 비즈니스 사례</h2>
+    <p>예시 시나리오: 방글라데시 섬유기업 🌱 + 독일 재생에너지 스타트업 ⚙️</p>
+    <p>AI가 프로젝트를 매칭하여 연간 20% 탄소 감축과 신시장 진출을 동시에 달성했습니다.</p>
   </section>
 
   <footer>
-    © 2025 AI-Green Network | "탄소 감축은 기술의 문제가 아니라 협력의 문제다."
+    © 2025 AI-Green Network | "Sustainability is not a cost — it’s the future of business."
   </footer>
 
   <script>
-    // 스크롤 시 fade 효과
-    const fadeElements = document.querySelectorAll('.fade');
-    function handleScroll() {
-      fadeElements.forEach(el => {
-        const rect = el.getBoundingClientRect();
-        if (rect.top < window.innerHeight - 100) {
-          el.classList.add('active');
-        }
-      });
-    }
-    window.addEventListener('scroll', handleScroll);
-    handleScroll();
+    // Bar Hover Animation (간단)
+    const bars = document.querySelectorAll(".bar");
+    bars.forEach(bar => {
+      const height = bar.style.height;
+      bar.style.height = "0px";
+      setTimeout(() => { bar.style.transition = "height 1s ease"; bar.style.height = height; }, 300);
+    });
   </script>
 </body>
 </html>
